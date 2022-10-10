@@ -18,7 +18,7 @@ lxml==4.9.1
     # via -r requirements.in
 notch==2022.1
     # via -r requirements.in
-psycopg2==2.9.3
+psycopg2==2.9.4
     # via -r requirements.in
 pytz==2022.2.1
     # via apscheduler
