@@ -14,7 +14,7 @@ charset-normalizer==2.1.1
     # via requests
 idna==3.4
     # via requests
-lxml==4.9.1
+lxml==4.9.2
     # via -r requirements.in
 notch==2022.1
     # via -r requirements.in
