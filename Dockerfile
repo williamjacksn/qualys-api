@@ -1,19 +1,18 @@
-FROM python:3.11.2-alpine3.17
+FROM ghcr.io/astral-sh/uv:0.13.10-trixie-slim
 
-RUN /sbin/apk add --no-cache libpq
-RUN /usr/sbin/adduser -g python -D python
-
+RUN /usr/sbin/useradd --create-home --shell /bin/bash --user-group python
 USER python
-RUN /usr/local/bin/python -m venv /home/python/venv
 
-COPY --chown=python:python requirements.txt /home/python/qualys-api/requirements.txt
-RUN /home/python/venv/bin/pip install --no-cache-dir --requirement /home/python/qualys-api/requirements.txt
+WORKDIR /app
+COPY --chown=python:python .python-version pyproject.toml uv.lock ./
+RUN uv sync --frozen --no-dev
 
-ENV PATH="/home/python/venv/bin:${PATH}" \
+ENV PATH="/app/.venv/bin:${PATH}" \
+    PYTHONDONTWRITEBYTECODE="1" \
     PYTHONUNBUFFERED="1" \
     TZ="Etc/UTC"
 
-LABEL org.opencontainers.image.authors="William Jackson <wjackson@informatica.com>" \
-      org.opencontainers.image.source="https://github.com/informatica-na-presales-ops/qualys-api"
+LABEL org.opencontainers.image.authors="William Jackson <william@subtlecoolness.com>" \
+      org.opencontainers.image.source="https://github.com/williamjacksn/qualys-api"
 
-COPY --chown=python:python get-hosts-and-detections.py /home/python/qualys-api/get-hosts-and-detections.py
+COPY --chown=python:python get-hosts-and-detections.py ./
