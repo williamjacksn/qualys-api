@@ -12,7 +12,7 @@ on:
       - published
 
 env:
-  image_name: ghcr.io/informatica-na-presales-ops/qualys-api
+  image_name: ghcr.io/williamjacksn/qualys-api
 
 jobs:
   build:
